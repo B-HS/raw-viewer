@@ -72,7 +72,7 @@ fn transform_to_bytes(linear: &[f32], space: ExportColorSpace, format: RasterFor
     let sixteen = matches!(encode::color_type(format, bits), image::ExtendedColorType::Rgb16);
     let bytes_per = if sixteen { 2 } else { 1 };
     let mut out = Vec::with_capacity((linear.len()) * bytes_per);
-    for chunk in linear.chunks_exact(3) {
+    for chunk in linear.as_chunks::<3>().0 {
         let (tr, tg, tb) = color::apply_matrix(&matrix, chunk[0], chunk[1], chunk[2]);
         let r = color::encode_oetf(space, tr);
         let g = color::encode_oetf(space, tg);

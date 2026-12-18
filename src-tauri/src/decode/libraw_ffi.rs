@@ -320,8 +320,7 @@ pub(crate) fn downsample_half(rgb: &[f16], width: usize, height: usize) -> (usiz
 fn largest_jpeg_thumb_index(list: &sys::libraw_thumbnail_list_t) -> Option<i32> {
     let count = (list.thumbcount.max(0) as usize).min(list.thumblist.len());
     let mut best: Option<(i32, u32)> = None;
-    for index in 0..count {
-        let item = &list.thumblist[index];
+    for (index, item) in list.thumblist.iter().enumerate().take(count) {
         if item.tformat == sys::LibRaw_internal_thumbnail_formats_LIBRAW_INTERNAL_THUMBNAIL_JPEG {
             let area = item.twidth as u32 * item.theight as u32;
             if best.is_none_or(|(_, best_area)| area > best_area) {

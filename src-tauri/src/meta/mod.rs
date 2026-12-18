@@ -389,9 +389,7 @@ fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
 }
 
 pub fn exif_datetime_to_ms(text: &str) -> Option<i64> {
-    let mut date_time = text.trim().splitn(2, ' ');
-    let date = date_time.next()?;
-    let time = date_time.next()?;
+    let (date, time) = text.trim().split_once(' ')?;
     let mut date_parts = date.split(':');
     let year: i64 = date_parts.next()?.parse().ok()?;
     let month: i64 = date_parts.next()?.parse().ok()?;

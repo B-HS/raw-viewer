@@ -109,7 +109,7 @@ mod tests {
         let Ok(()) = composite(&mut pixels, 2, 2, true, &overlay) else {
             panic!("composite failed");
         };
-        for chunk in pixels.chunks_exact(2) {
+        for chunk in pixels.as_chunks::<2>().0 {
             assert_eq!(u16::from_ne_bytes([chunk[0], chunk[1]]), 65535);
         }
     }
@@ -121,8 +121,8 @@ mod tests {
         let Ok(()) = composite(&mut pixels, 4, 4, false, &overlay) else {
             panic!("composite failed");
         };
-        for triple in pixels.chunks_exact(3) {
-            assert_eq!(triple, [10, 20, 30]);
+        for triple in pixels.as_chunks::<3>().0 {
+            assert_eq!(*triple, [10, 20, 30]);
         }
     }
 

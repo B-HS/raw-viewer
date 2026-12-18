@@ -85,7 +85,7 @@ fn linearize_with_icc_u8(width: u32, height: u32, rgba: &[u8], icc: &[u8]) -> Op
     let pixel_count = width as usize * height as usize;
     let mut rgb_input = Vec::with_capacity(pixel_count);
     let mut alphas = Vec::with_capacity(pixel_count);
-    for pixel in rgba.chunks_exact(4) {
+    for pixel in rgba.as_chunks::<4>().0 {
         rgb_input.push([pixel[0], pixel[1], pixel[2]]);
         alphas.push(pixel[3] as f32 / 255.0);
     }
@@ -113,7 +113,7 @@ fn linearize_with_icc_u16(width: u32, height: u32, rgba: &[u16], icc: &[u8]) -> 
     let pixel_count = width as usize * height as usize;
     let mut rgb_input = Vec::with_capacity(pixel_count);
     let mut alphas = Vec::with_capacity(pixel_count);
-    for pixel in rgba.chunks_exact(4) {
+    for pixel in rgba.as_chunks::<4>().0 {
         rgb_input.push([pixel[0], pixel[1], pixel[2]]);
         alphas.push(pixel[3] as f32 / 65535.0);
     }
@@ -137,7 +137,7 @@ fn linearize_rgba8(width: u32, height: u32, rgba: &[u8]) -> LinearPixels {
     let lut = srgb_u8_to_linear();
     let pixel_count = width as usize * height as usize;
     let mut rgb_linear = Vec::with_capacity(pixel_count * 3);
-    for pixel in rgba.chunks_exact(4) {
+    for pixel in rgba.as_chunks::<4>().0 {
         let alpha = pixel[3] as f32 / 255.0;
         rgb_linear.push(f16::from_f32(lut[pixel[0] as usize] * alpha));
         rgb_linear.push(f16::from_f32(lut[pixel[1] as usize] * alpha));
@@ -155,7 +155,7 @@ fn linearize_premultiplied_rgba8(width: u32, height: u32, rgba: &[u8]) -> Linear
     let lut = srgb_u8_to_linear();
     let pixel_count = width as usize * height as usize;
     let mut rgb_linear = Vec::with_capacity(pixel_count * 3);
-    for pixel in rgba.chunks_exact(4) {
+    for pixel in rgba.as_chunks::<4>().0 {
         rgb_linear.push(f16::from_f32(lut[pixel[0] as usize]));
         rgb_linear.push(f16::from_f32(lut[pixel[1] as usize]));
         rgb_linear.push(f16::from_f32(lut[pixel[2] as usize]));
@@ -171,7 +171,7 @@ fn linearize_premultiplied_rgba8(width: u32, height: u32, rgba: &[u8]) -> Linear
 fn linearize_rgba16(width: u32, height: u32, rgba: &[u16]) -> LinearPixels {
     let pixel_count = width as usize * height as usize;
     let mut rgb_linear = Vec::with_capacity(pixel_count * 3);
-    for pixel in rgba.chunks_exact(4) {
+    for pixel in rgba.as_chunks::<4>().0 {
         let alpha = pixel[3] as f32 / 65535.0;
         rgb_linear.push(f16::from_f32(color::srgb_eotf(pixel[0] as f32 / 65535.0) * alpha));
         rgb_linear.push(f16::from_f32(color::srgb_eotf(pixel[1] as f32 / 65535.0) * alpha));
