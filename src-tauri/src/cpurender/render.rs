@@ -43,7 +43,9 @@ fn source_from_cached_l1(cached: crate::cache::CachedL1) -> Option<CpuSource> {
         return None;
     }
     let rgb: Vec<f32> = payload
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .take(width * height * 3)
         .map(|chunk| f16::from_le_bytes([chunk[0], chunk[1]]).to_f32())
         .collect();
